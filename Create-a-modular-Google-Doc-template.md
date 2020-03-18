@@ -1,10 +1,10 @@
-This tutorial will teach you how to create an automated Google Docs template that can populate itself with user input as well as other Google Docs. You can complete this tutorial without _any_ prior coding experience!
+This tutorial will teach you how to create an automated Google Doc template that can populate itself with user input as well as other Google Docs. You can complete this tutorial without _any_ prior coding experience!
 
 In this tutorial, you will:
 1. Create a Google document that will act as the master template.
 2. Use clasp to link the template code with your code editor.
 3. Set up version control by creating a GitHub repository.
-4. Add the user interface (UI), which in this tutorial is a sidebar.
+4. Create the user interface (UI), which in this tutorial is a sidebar.
 5. Append a specific document to the end of the master template.  
 6. Pass data from the UI to a specific location in the master template.
 
@@ -32,5 +32,37 @@ With the script editor that's built into Google Docs, there's no way to roll you
 2. [Add your local repository to GitHub Desktop](https://help.github.com/en/desktop/contributing-to-projects/adding-a-repository-from-your-local-computer-to-github-desktop), using the file path of your cloned project from Section 2, Step 4.
 3. [Publish your local repository to GitHub](https://help.github.com/en/desktop/contributing-to-projects/adding-an-existing-project-to-github-using-github-desktop), skipping Steps 1 and 2 of the help page.
 
-## 4. Add the user interface
-To add a basic user interface to your template, add this code to your HTML file:
+## 4. Create the user interface
+Let's start by adding a button to our toolbar. Paste this code into your JS file:
+```javascript
+function onOpen()
+{
+  DocumentApp.getUi()
+      .createMenu('My First Macro') // The title of the button on the toolbar.
+      .addItem('Load the sidebar', 'loadSidebar') // The title of the option that appears when "My First Macro" is clicked.
+      .addToUi();
+}
+
+function loadSidebar()
+{
+  var html = HtmlService.createHtmlOutputFromFile('sample'); // Replace "sample" with the name of your HTML file.
+  html.setTitle("My Sidebar"); // Set the title of the sidebar.
+  DocumentApp.getUi() 
+      .showSidebar(html); // Display the HTML file as a sidebar.
+}
+```
+To add a basic sidebar to your template, add this code to your HTML file:
+```html
+<html>
+  <head>
+    <base target="_top">
+  </head>
+  <body>
+  <form id="myFirstForm">
+    <p>What's your favorite color?</p>
+    <input type="text" name="favoriteColor" value="" />
+  </form>
+<input type="button" class="action" onclick="" value="Submit" />
+  </body>
+</html>
+```
