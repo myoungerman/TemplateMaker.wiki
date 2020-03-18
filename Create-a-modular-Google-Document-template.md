@@ -22,5 +22,5 @@ To create your own modular Google Document template, make sure you have installe
 1. Open Node.js command prompt.
 2. Type `npm install @google/clasp -g` to install clasp.
 3. Type `npm login`. Your web browser will prompt you to enable clasp access for your email account. Select the email account you used to create the Google Document template. Node.js command prompt will return `Authorization successful.` once you've logged in.
-4. Type `clasp clone <scriptId>` to clone your project, where `<scriptId>` is the script ID you copied in the previous section. Node.js command prompt will return the location of the cloned project on your computer.
+4. Type `clasp clone <scriptId>` to clone your project, where `<scriptId>` is the script ID you copied in Step 2 of Section 1. Node.js command prompt will return the location of the cloned project on your computer.
  
