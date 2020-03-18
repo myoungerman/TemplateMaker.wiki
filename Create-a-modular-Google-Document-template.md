@@ -29,4 +29,6 @@ To create your own modular Google Document template, make sure you have:
 With the script editor that's built into Google Docs, there's no way to roll your code back to a previous version if something goes wrong. To solve this, we'll create a GitHub repository, or repo, to store your working code.
 1. Login to your GitHub account.
 2. [Add your local repository to GitHub Desktop](https://help.github.com/en/desktop/contributing-to-projects/adding-a-repository-from-your-local-computer-to-github-desktop), using the file path of your cloned project from Section 2, Step 4.
-3. [Publish your local repository to GitHub](https://help.github.com/en/desktop/contributing-to-projects/adding-an-existing-project-to-github-using-github-desktop), skipping Steps 1 and 2 of the article.
+3. [Publish your local repository to GitHub](https://help.github.com/en/desktop/contributing-to-projects/adding-an-existing-project-to-github-using-github-desktop), skipping Steps 1 and 2 of the help page.
+
+## 4. Set up the user interface
