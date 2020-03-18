@@ -23,11 +23,10 @@ To create your own modular Google Document template, make sure you have:
 1. Open Node.js command prompt.
 2. Type `npm install @google/clasp -g` to install clasp.
 3. Type `npm login`. Your web browser will prompt you to enable clasp access for your email account. Select the email account you used to create the Google Document template. Node.js command prompt will return `Authorization successful.` once you've logged in.
-4. Type `clasp clone <scriptId>` to clone your project, where `<scriptId>` is the script ID you copied in Step 2 of Section 1. Node.js command prompt will return the location of the cloned project on your computer.
+4. Type `clasp clone <scriptId>` to clone your project, where `<scriptId>` is the script ID you copied in Section 1, Step 2. Node.js command prompt will return the file path of the cloned project on your computer.
 
 ## 3. Set up version control by creating a GitHub repository
 With the script editor that's built into Google Docs, there's no way to roll your code back to a previous version if something goes wrong. To solve this, we'll create a GitHub repository, or repo, to store your working code.
 1. Login to your GitHub account.
-2. Click **+** in the upper right corner of the screen, and then click **New repository**.
-3. Name the repository, and then click **Create repository**.
-4. Follow the instructions on [Cloning a repository from GitHub to GitHub Desktop](https://help.github.com/en/desktop/contributing-to-projects/cloning-a-repository-from-github-to-github-desktop).
+2. [Add your local repository to GitHub Desktop](https://help.github.com/en/desktop/contributing-to-projects/adding-a-repository-from-your-local-computer-to-github-desktop), using the file path of your cloned project from Section 2, Step 4.
+3. [Publish your local repository to GitHub](https://help.github.com/en/desktop/contributing-to-projects/adding-an-existing-project-to-github-using-github-desktop), skipping Steps 1 and 2 of the article.
