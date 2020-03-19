@@ -5,7 +5,7 @@ In this tutorial, you will:
 2. Use clasp to link the template code with your code editor.
 3. Set up version control by creating a GitHub repository.
 4. Create the user interface (UI), which in this tutorial is a sidebar.
-5. Pass data from the UI to a specific location in the master template.
+5. Pass input from the UI to a specific location in the master template.
 6. Append a document to the end of the master template.  
 
 ## Prerequisites
@@ -50,6 +50,11 @@ function loadSidebar() // loadSidebar runs when you click 'Load the sidebar'.
   DocumentApp.getUi() 
       .showSidebar(html); // Display the HTML file as a sidebar.
 }
+
+function populateData()
+{
+   
+}
 ```
 2. Add a sidebar to your template by pasting this code into your SidebarContent.html file:
 ```html
@@ -62,7 +67,7 @@ function loadSidebar() // loadSidebar runs when you click 'Load the sidebar'.
     <p>What's your favorite color?</p>
     <input type="text" name="favoriteColor" value="" />
   </form>
-<input type="button" class="action" onclick="" value="Submit" />
+<input type="button" class="action" onclick="formSubmit()" value="Submit" />
   </body>
 </html>
 ```
@@ -71,4 +76,16 @@ function loadSidebar() // loadSidebar runs when you click 'Load the sidebar'.
 5. Once you've navigated to your cloned project, type `dir` again. You should see a list of all the files in your project, including SidebarContent.html and Code.js.
 6. Type `clasp push` to push your changes from the code editor to the template code on Google Docs.
 
-## Pass data from the UI to a specific location in the template
+## Pass input from the user interface to a specific location in the template
+1. In the template, type "{placeholder}". This is the text our input will replace.
+2. In SidebarContent.html, paste this code after the `</body>` tag but before the `</html>` tag:
+```javascript
+<script type="text/javascript">
+  var form = document.forms[0]; /* [0] identifies the first form in the HTML, "myFirstForm". [1] would identify the second
+  form, and so on.*/
+
+  function formSubmit()
+  {
+      google.script.run.populateData(form); // Execute populateData() in Code.js using "myFirstForm" for information.
+  }
+```
