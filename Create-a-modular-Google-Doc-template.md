@@ -77,7 +77,7 @@ function populateData(form)
 6. Type `clasp push` to push your changes from the code editor to the template code on Google Docs.
 
 ## 5. Pass input from the user interface to a specific location in the template
-1. In the template, type "My favorite color is {placeholder}". This is the text our input will replace.
+1. In the template, type "My favorite color is {placeholder}". {placeholder} is the text our input will replace.
 2. In SidebarContent.html, paste this code after the `</body>` tag but before the `</html>` tag:
 ```javascript
 <script type="text/javascript">
