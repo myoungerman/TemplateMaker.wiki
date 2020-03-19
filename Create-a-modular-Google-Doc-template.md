@@ -53,7 +53,7 @@ function loadSidebar() // loadSidebar runs when you click 'Load the sidebar'.
 
 function populateData(form)
 {
-   
+  // Paste code here.
 }
 ```
 2. Add a sidebar to your template by pasting this code into your SidebarContent.html file:
@@ -75,6 +75,7 @@ function populateData(form)
 4. Navigate to the location of your cloned project from Section 2, Step 4 using 2 commands, `cd` (change directory) and `dir` (directory). To see all of the folders and files in the current file path, type `dir`. To move into a specific folder, type `cd <folderName>`, where `<folderName>` is the directory you want to move into. To move backwards, type `cd ..`.
 5. Once you've navigated to your cloned project, type `dir` again. You should see a list of all the files in your project, including SidebarContent.html and Code.js.
 6. Type `clasp push` to push your changes from the code editor to the template code on Google Docs.
+7. Open your Google Doc. Here's what you should see if you click **My First Macro** > **Load the sidebar** on the toolbar.
 
 ## 5. Pass input from the user interface to a specific location in the template
 1. In the template, type "My favorite color is {placeholder}". {placeholder} is the text our input will replace.
