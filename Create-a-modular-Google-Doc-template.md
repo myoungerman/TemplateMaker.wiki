@@ -18,7 +18,7 @@ To create your own modular Google Document template, make sure you have:
 ## 1. Create a Google document that will act as the master template
 1. Create a new Google document.
 2. Get the script ID of the document by clicking Tools > Script Editor. Once the Script Editor opens, click File > Project properties. Copy and paste the script ID to Notepad or somewhere else; we'll use it in the next section.
-3. Click File > New > HTML file. Name the file "sidebarContent" and click **Ok**.
+3. Click File > New > HTML file. Name the file "SidebarContent" and click **Ok**.
 
 ## 2. Use clasp to link the template code with your code editor
 1. Open Node.js command prompt.
@@ -33,7 +33,7 @@ With the script editor that's built into Google Docs, there's no way to roll you
 3. [Publish your local repository to GitHub](https://help.github.com/en/desktop/contributing-to-projects/adding-an-existing-project-to-github-using-github-desktop), skipping Steps 1 and 2 of the help page.
 
 ## 4. Create the user interface
-Let's start by adding a button to our toolbar, where we'll access our macro. In your code editor, paste this code into your JS file:
+1. In your code editor, paste this code into your Code.js file to add a button to the toolbar, where we'll access our macro:
 ```javascript
 function onOpen() // onOpen runs as soon as you open the document.
 {
@@ -45,13 +45,13 @@ function onOpen() // onOpen runs as soon as you open the document.
 
 function loadSidebar() // loadSidebar runs when you click 'Load the sidebar'.
 {
-  var html = HtmlService.createHtmlOutputFromFile('sidebarContent'); // Create an HTML output from our HTML file.
+  var html = HtmlService.createHtmlOutputFromFile('SidebarContent'); // Create an HTML output from our HTML file.
   html.setTitle("The Sidebar"); // Set the title of the sidebar.
   DocumentApp.getUi() 
       .showSidebar(html); // Display the HTML file as a sidebar.
 }
 ```
-Now we'll add a simple sidebar to your template. Paste this code into your HTML file:
+2. Add a sidebar to your template by pasting this code into your SidebarContent.html file:
 ```html
 <html>
   <head>
@@ -66,3 +66,7 @@ Now we'll add a simple sidebar to your template. Paste this code into your HTML 
   </body>
 </html>
 ```
+3. Save both files, and then open Node.js command prompt.
+4. Navigate to the location of your cloned project from Section 2, Step 4 using 2 commands, `cd` (change directory) and `dir` (directory). To see all of the folders and files in the current file path, type `dir`. To move into a specific folder, type `cd <folderName>`, where `<folderName>` is the directory you want to move into. To move backwards, type `cd ..`.
+5. Once you've navigated to your cloned project, type `dir` again. You should see a list of all the files in your project, including SidebarContent.html and Code.js.
+6. Type `clasp push` to push your changes from the code editor to the template code on Google Docs.
