@@ -75,7 +75,7 @@ function populateData(form)
 4. Navigate to the location of your cloned project from Section 2, Step 4 using 2 commands, `cd` (change directory) and `dir` (directory). To see all of the folders and files in the current file path, type `dir`. To move into a specific folder, type `cd <folderName>`, where `<folderName>` is the directory you want to move into. To move backwards, type `cd ..`.
 5. Once you've navigated to your cloned project, type `dir` again. You should see a list of all the files in your project, including SidebarContent.html and Code.js.
 6. Type `clasp push` to push your changes from the code editor to the template code on Google Docs.
-7. Open your Google Doc and click **My First Macro** > **Load the sidebar** on the toolbar. If you're prompted to authorize the script, then authorize it and click **My First Macro** > **Load the sidebar** again. The sidebar will appear.
+7. Open the template and click **My First Macro** > **Load the sidebar** on the toolbar. If you're prompted to authorize the script, then authorize it and click **My First Macro** > **Load the sidebar** again. The sidebar will appear.
 ![The sidebar that appears after clicking My First Macro and Load the sidebar.](https://github.com/dorrzun/TemplateMaker/blob/master/Images/createTemplateUserInterface.PNG)
 
 ## 5. Pass input from the user interface to a specific location in the template
@@ -94,15 +94,98 @@ function populateData(form)
 ```
 3. In Code.js, paste this code between the curly braces of `populateData(form)`.
 ```javascript
-  var marker = ['{placeholder}'];
-  var fieldName = [form.favoriteColor];
+  var marker = ['{placeholder}']; // The text to replace.
+  var fieldName = [form.favoriteColor]; // What replaces the text.
   var body = DocumentApp.getActiveDocument().getBody();
   for (i=0; i<marker.length; i++)
   {
-    if (fieldName[i] != "")
+    if (fieldName[i] != "") // Continue only if the text box isn't blank.
     {
       body.replaceText(marker[i], fieldName[i]); // First argument is the location in the document, second argument is the matching text field on the sidebar.
     }
   }
 ```
 4. In Node.js command prompt, push your changes using `clasp push`. Make sure you saved both files before pushing.
+5. Open the Google Doc and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear.
+6. In the sidebar, type a color into the text box, and then click **Submit**. In the body of the template, {placeholder} will be replaced by the color you typed.
+
+## 6. Append a document to the end of the template
+1. Paste this code into Code.js.
+```javascript
+function appendDocument(url)
+{
+  var thisDoc = DocumentApp.getActiveDocument();
+  var thisBody = thisDoc.getBody();
+  var templateDoc = DocumentApp.openByUrl(url); // Pass in url of doc to append.
+  var templateBody = templateDoc.getBody();
+
+  for (var i = 0; i < templateBody.getNumChildren(); i++) // Iterate through the elements of the template doc's Body.
+  { 
+    switch (templateBody.getChild(i).getType()) // Determine what kind of element we're dealing with.
+    { 
+      case DocumentApp.ElementType.PARAGRAPH: // If it's a paragraph, copy it.
+        thisBody.appendParagraph(templateBody.getChild(i).copy());
+        break;
+      case DocumentApp.ElementType.LIST_ITEM: // If it's a list item...
+        var typeOfList = templateBody.getChild(i).getGlyphType(); // Determine if the list item is a bullet or number. Returns an object.
+        var typeOfListAsString = JSON.stringify(typeOfList); // Convert the type from an object to a string that will be used in the if statement.
+        if (typeOfListAsString = "NUMBER") // If it's a number, copy it as a number.
+        {
+          var item = thisBody.appendListItem(templateBody.getChild(i).copy());
+          item.setGlyphType(DocumentApp.GlyphType.NUMBER);
+        } else if (typeOfListAsString = "BULLET") // If it's a bullet instead, copy it as a bullet.
+        {
+          thisBody.appendListItem(templateBody.getChild(i).copy()).setGlyphType(DocumentApp.GlyphType.BULLET);
+        } else { // If it's not a bullet or a number, copy it as a lowercase letter.
+          thisBody.appendListItem(templateBody.getChild(i).copy()).setGlyphType(DocumentApp.GlyphType.LATIN_LOWER);
+        }
+        break;
+      case DocumentApp.ElementType.TABLE: // If it's a table, copy it as a table.
+        thisBody.appendTable(templateBody.getChild(i).copy());
+        break;
+      case DocumentApp.ElementType.INLINE_IMAGE: // If it's an image, copy it as an image.
+        thisBody.appendImage(templateBody.getChild(i).copy());
+        break;
+    }
+  }
+}
+```
+2. Appending a Google document to the template requires a URL. To do this, choose to either manually paste the URL into a text box (Option 1) or select an option from a drop-down list (Option 2).
+### Option 1: Manually paste the URL into a text box
+1. In SidebarContent.html, paste this code between lines `<input type="text" name="favoriteColor" value="" />` and `</form>`.
+```html
+    <p>Enter the URL of the document you want to append:</p>
+    <input type="text" name="documentUrl" value="" />
+```
+2. In Code.js, paste this code immediately after the first curly brace of `appendDocument(url)`.
+```javascript
+url = url.documentUrl;
+```
+3. Open the template and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear. Paste https://docs.google.com/document/d/1fWUositHOmclYu2WRsstfpNX7ptre5R2Ef8Aj0xRXrA/edit?usp=sharing into the new text box, and then click **Submit**. The sample Google document will be appended to the template.
+### Option 2: Choose a document from a drop-down list
+1. In SidebarContent.html, paste this code between lines `<input type="text" name="favoriteColor" value="" />` and `</form>` to add a drop-down list to the sidebar.
+```html
+    <select name="sampleDocs">
+      <option value="breakfast">Breakfast</option>
+      <option value="lunch">Lunch</option>
+      <option value="dinner">Dinner</option>
+    </select>
+```
+2. Paste this code between the curly braces of `formSubmit`.
+```javascript
+google.script.run.appendDocument(form);
+```
+3. In Code.js, paste this code immediately after the first curly brace of `appendDocument(url)`.
+```javascript
+  switch (url.sampleDocs) {
+    case ("breakfast"):
+      url = "https://docs.google.com/document/d/19-xOA0gCyuZmETEPkR7zujq3g1l0m3TWJBUraST14w4/edit#";
+      break;
+    case ("lunch"):
+      url = "https://docs.google.com/document/d/1H70CvjtOSEzQsh4URso5yigyjotxEwSpx5ZxsfEaBy4/edit?usp=sharing";
+      break;
+    case ("dinner"):
+      url = "https://docs.google.com/document/d/1eG7WzB-45dVZhdbaUlRVfdn2epRUH5ImzOK-hWJs1II/edit#";
+      break;
+  }
+```
