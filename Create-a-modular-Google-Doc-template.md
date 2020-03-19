@@ -76,7 +76,7 @@ function populateData(form)
 5. Once you've navigated to your cloned project, type `dir` again. You should see a list of all the files in your project, including SidebarContent.html and Code.js.
 6. Type `clasp push` to push your changes from the code editor to the template code on Google Docs.
 
-## Pass input from the user interface to a specific location in the template
+## 5. Pass input from the user interface to a specific location in the template
 1. In the template, type "My favorite color is {placeholder}". This is the text our input will replace.
 2. In SidebarContent.html, paste this code after the `</body>` tag but before the `</html>` tag:
 ```javascript
