@@ -88,4 +88,5 @@ function populateData()
   {
       google.script.run.populateData(form); // Execute populateData() in Code.js using "myFirstForm" for information.
   }
+</script>
 ```
