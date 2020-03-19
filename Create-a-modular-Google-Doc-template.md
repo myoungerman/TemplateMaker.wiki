@@ -33,7 +33,7 @@ With the script editor that's built into Google Docs, there's no way to roll you
 3. [Publish your local repository to GitHub](https://help.github.com/en/desktop/contributing-to-projects/adding-an-existing-project-to-github-using-github-desktop), skipping Steps 1 and 2 of the help page.
 
 ## 4. Create the user interface
-Let's start by adding a button to our toolbar. In your code editor, paste this code into your JS file:
+Let's start by adding a button to our toolbar, where we'll access our macro. In your code editor, paste this code into your JS file:
 ```javascript
 function onOpen()
 {
@@ -51,7 +51,7 @@ function loadSidebar()
       .showSidebar(html); // Display the HTML file as a sidebar.
 }
 ```
-To add a basic sidebar to your template, paste this code into your HTML file:
+Now we'll add a simple sidebar to your template. Paste this code into your HTML file:
 ```html
 <html>
   <head>
