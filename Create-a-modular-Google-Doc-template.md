@@ -161,7 +161,8 @@ function appendDocument(url)
 ```javascript
 url = url.documentUrl;
 ```
-3. Open the template and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear. Paste https://docs.google.com/document/d/1fWUositHOmclYu2WRsstfpNX7ptre5R2Ef8Aj0xRXrA/edit?usp=sharing into the new text box, and then click **Submit**. The sample Google document will be appended to the template.
+3. Open the template and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear.
+4. Paste https://docs.google.com/document/d/1fWUositHOmclYu2WRsstfpNX7ptre5R2Ef8Aj0xRXrA/edit?usp=sharing into the new text box, and then click **Submit**. The sample Google document will be appended to the template.
 ### Option 2: Choose a document from a drop-down list
 1. In SidebarContent.html, paste this code between lines `<input type="text" name="favoriteColor" value="" />` and `</form>` to add a drop-down list to the sidebar.
 ```html
@@ -171,7 +172,7 @@ url = url.documentUrl;
       <option value="dinner">Dinner</option>
     </select>
 ```
-2. Paste this code between the curly braces of `formSubmit`.
+2. Paste this code anywhere between the curly braces of `formSubmit`.
 ```javascript
 google.script.run.appendDocument(form);
 ```
@@ -189,3 +190,5 @@ google.script.run.appendDocument(form);
       break;
   }
 ```
+4. Open the template and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear.
+5. Select an option from the drop-down list and click **Submit**. The template will append the document corresponding to your selection.
