@@ -51,7 +51,7 @@ function loadSidebar() // loadSidebar runs when you click 'Load the sidebar'.
       .showSidebar(html); // Display the HTML file as a sidebar.
 }
 
-function populateData()
+function populateData(form)
 {
    
 }
@@ -77,7 +77,7 @@ function populateData()
 6. Type `clasp push` to push your changes from the code editor to the template code on Google Docs.
 
 ## Pass input from the user interface to a specific location in the template
-1. In the template, type "{placeholder}". This is the text our input will replace.
+1. In the template, type "My favorite color is {placeholder}". This is the text our input will replace.
 2. In SidebarContent.html, paste this code after the `</body>` tag but before the `</html>` tag:
 ```javascript
 <script type="text/javascript">
@@ -89,4 +89,17 @@ function populateData()
       google.script.run.populateData(form); // Execute populateData() in Code.js using "myFirstForm" for information.
   }
 </script>
+```
+3. In Code.js, paste this code between the curly braces of `populateData(form)`.
+```javascript
+  var marker = ['{placeholder'];
+  var fieldName = [form.favoriteColor];
+  var body = DocumentApp.getActiveDocument().getBody();
+  for (i=0; i<marker.length; i++)
+  {
+    if (fieldName[i] != "")
+    {
+      body.replaceText(marker[i], fieldName[i]); // First argument is the location in the document, second argument is the matching text field on the sidebar.
+    }
+  }
 ```
