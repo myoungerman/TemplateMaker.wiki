@@ -92,7 +92,7 @@ function populateData(form)
 ```
 3. In Code.js, paste this code between the curly braces of `populateData(form)`.
 ```javascript
-  var marker = ['{placeholder'];
+  var marker = ['{placeholder}'];
   var fieldName = [form.favoriteColor];
   var body = DocumentApp.getActiveDocument().getBody();
   for (i=0; i<marker.length; i++)
@@ -103,3 +103,4 @@ function populateData(form)
     }
   }
 ```
+4. In Node.js command prompt, push your changes using `clasp push`. Make sure you saved both files before pushing.
