@@ -35,15 +35,15 @@ With the script editor that's built into Google Docs, there's no way to roll you
 ## 4. Create the user interface
 Let's start by adding a button to our toolbar, where we'll access our macro. In your code editor, paste this code into your JS file:
 ```javascript
-function onOpen()
+function onOpen() // onOpen runs as soon as you open the document.
 {
   DocumentApp.getUi()
-      .createMenu('My First Macro') // The title of the button on the toolbar.
-      .addItem('Load the sidebar', 'loadSidebar') // The title of the option that appears when "My First Macro" is clicked.
+      .createMenu('My First Macro') // Add a button named 'My First Macro' to the toolbar.
+      .addItem('Load the sidebar', 'loadSidebar') // Show 'Load the sidebar' as the option when you click 'My First Macro'.
       .addToUi();
 }
 
-function loadSidebar()
+function loadSidebar() // loadSidebar runs when you click 'Load the sidebar'.
 {
   var html = HtmlService.createHtmlOutputFromFile('sidebarContent'); // Create an HTML output from our HTML file.
   html.setTitle("The Sidebar"); // Set the title of the sidebar.
