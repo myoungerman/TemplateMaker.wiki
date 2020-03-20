@@ -64,7 +64,7 @@ function populateData(form)
   </form>
 <input type="button" class="action" onclick="formSubmit()" value="Submit" />
 ```
-3. Save both files, and then open Node.js command prompt.
+3. Save SidebarContent.html and Code.js, and then open Node.js command prompt.
 4. Navigate to the location of your cloned project from Section 2, Step 4 using 2 commands, `cd` (change directory) and `dir` (directory). To see all of the folders and files in the current file path, type `dir`. To move into a specific folder, type `cd <folderName>`, where `<folderName>` is the directory you want to move into. To move backwards, type `cd ..`.
 5. Once you've navigated to your cloned project, type `dir` again. You should see a list of all the files in your project, including SidebarContent.html and Code.js.
 6. Type `clasp push` to push your changes from the code editor to the template code on Google Docs.
