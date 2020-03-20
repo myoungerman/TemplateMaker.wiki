@@ -68,7 +68,7 @@ function populateData(form)
 4. Navigate to the location of your cloned project from Section 2, Step 4 using 2 commands, `cd` (change directory) and `dir` (directory). To see all of the folders and files in the current file path, type `dir`. To move into a specific folder, type `cd <folderName>`, where `<folderName>` is the directory you want to move into. To return to the previous directory, type `cd ..`.
 5. Once you've navigated to your cloned project, type `dir` again. You should see a list of all the files in your project, including SidebarContent.html and Code.js.
 6. Type `clasp push` to push your changes from the code editor to the template code on Google Docs.
-7. Open or refresh the template and click **My First Macro** > **Load the sidebar** on the toolbar. If you're prompted to authorize the script, then authorize it and click **My First Macro** > **Load the sidebar** again. The sidebar will appear.
+7. Open or refresh the Google Doc and click **My First Macro** > **Load the sidebar** on the toolbar. If you're prompted to authorize the script, then authorize it and click **My First Macro** > **Load the sidebar** again. The sidebar will appear.
 ![The sidebar that appears after clicking My First Macro and Load the sidebar.](https://github.com/dorrzun/TemplateMaker/blob/master/Images/createTemplateUserInterface.PNG)
 
 ## 5. Pass input from the user interface to a specific location in the template
@@ -100,7 +100,7 @@ function populateData(form)
 ```
 4. In Node.js command prompt, push your changes using `clasp push`. Make sure you saved both files before pushing.
 5. Open the Google Doc and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear.
-6. In the sidebar, type a color into the text box, and then click **Submit**. In the body of the template, {placeholder} will be replaced by the color you typed.
+6. In the sidebar, type a color into the text box, and then click **Submit**. In the body of the Google Doc, {placeholder} will be replaced by the color you typed.
 
 ## 6. Append a document to the end of the template
 1. Paste this code into Code.js.
@@ -143,7 +143,7 @@ function appendDocument(url)
   }
 }
 ```
-2. Appending a Google document to the template requires a URL. To do this, choose to either manually paste the URL into a text box (Option 1) or select an option from a drop-down list (Option 2).
+2. Appending another Google Doc to this Google Doc requires a URL. To do this, choose to either manually paste the URL into a text box (Option 1) or select an option from a drop-down list (Option 2).
 ### Option 1: Manually paste the URL into a text box
 1. In SidebarContent.html, paste this code between lines `<input type="text" name="favoriteColor" value="" />` and `</form>`.
 ```html
@@ -154,7 +154,7 @@ function appendDocument(url)
 ```javascript
 url = url.documentUrl;
 ```
-3. Open the template and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear.
+3. Open the Google Doc and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear.
 4. Paste https://docs.google.com/document/d/1fWUositHOmclYu2WRsstfpNX7ptre5R2Ef8Aj0xRXrA/edit?usp=sharing into the new text box, and then click **Submit**. The sample Google document will be appended to the template.
 ### Option 2: Choose a document from a drop-down list
 1. In SidebarContent.html, paste this code between lines `<input type="text" name="favoriteColor" value="" />` and `</form>` to add a drop-down list to the sidebar.
@@ -183,7 +183,7 @@ google.script.run.appendDocument(form);
       break;
   }
 ```
-4. Open the template and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear.
-5. Select an option from the drop-down list and click **Submit**. The template will append the document corresponding to your selection.
+4. Open the Google Doc and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear.
+5. Select an option from the drop-down list and click **Submit**. The Google Doc will append the document corresponding to your selection.
 ## Conclusion
 Congratulations, you've successfully created your first modular Google Doc template! Want to further enhance your template? Read some of my other tutorials.
