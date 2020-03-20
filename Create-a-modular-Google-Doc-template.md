@@ -1,7 +1,7 @@
 This tutorial will teach you how to create a modular Google Doc template that can populate itself with user input as well as other Google Docs. You can complete this tutorial without _any_ prior coding experience!
 
 In this tutorial, you will:
-1. Create a Google document that will act as the master template.
+1. Create a Google Doc that will act as the master template.
 2. Use clasp to link the template code with your code editor.
 3. Set up version control by creating a GitHub repository.
 4. Create the user interface (UI), which in this tutorial is a sidebar.
@@ -9,13 +9,13 @@ In this tutorial, you will:
 6. Append a document to the end of the master template.  
 
 ## Prerequisites
-To create your own modular Google Document template, make sure you have:
+To create your own modular Google Doc template, make sure you have:
 * [Node.js](https://nodejs.org/en/)
 * a code editor, like [Visual Studio Code](https://code.visualstudio.com/download)
 * [GitHub Desktop](https://desktop.github.com/)
 * a [GitHub](https://github.com/) account
 
-## 1. Create a Google document that will act as the master template
+## 1. Create a Google Doc that will act as the master template
 1. Create a new Google document.
 2. Get the script ID of the document by clicking Tools > Script Editor. Once the Script Editor opens, click File > Project properties. Copy and paste the script ID to Notepad or somewhere else; we'll use it in the next section.
 3. Click File > New > HTML file. Name the file "SidebarContent" and click **Ok**.
