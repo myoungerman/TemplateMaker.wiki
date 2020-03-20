@@ -10,7 +10,7 @@ In this tutorial, you will:
 
 ## Prerequisites
 To create your own modular Google Doc template, make sure you have:
-* [Node.js](https://nodejs.org/en/)
+* [Node.js](https://nodejs.org/en/) version 4.7.4 or later
 * a code editor, like [Visual Studio Code](https://code.visualstudio.com/download)
 * [GitHub Desktop](https://desktop.github.com/)
 * a [GitHub](https://github.com/) account
