@@ -192,3 +192,5 @@ google.script.run.appendDocument(form);
 ```
 4. Open the template and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear.
 5. Select an option from the drop-down list and click **Submit**. The template will append the document corresponding to your selection.
+## Conclusion
+Congratulations, you've successfully created your first modular Google Doc template! Want to further enhance your template? Read some of my other tutorials.
