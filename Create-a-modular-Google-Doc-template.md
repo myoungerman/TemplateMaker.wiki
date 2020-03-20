@@ -1,4 +1,4 @@
-This tutorial will teach you how to create an automated Google Doc template that can populate itself with user input as well as other Google Docs. You can complete this tutorial without _any_ prior coding experience!
+This tutorial will teach you how to create a modular Google Doc template that can populate itself with user input as well as other Google Docs. You can complete this tutorial without _any_ prior coding experience!
 
 In this tutorial, you will:
 1. Create a Google document that will act as the master template.
