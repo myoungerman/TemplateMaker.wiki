@@ -23,7 +23,7 @@ To create your own modular Google Doc template, make sure you have:
 ## 2. Use clasp to link the template code with your code editor
 1. Open Node.js command prompt.
 2. Type `npm install @google/clasp -g` to install clasp.
-3. Type `npm login`. Your web browser will prompt you to enable clasp access for your email account. Select the email account you used to create the template. Node.js command prompt will return `Authorization successful.` once you've logged in.
+3. Type `clasp login`. Your web browser will prompt you to enable clasp access for your email account. Select the email account you used to create the template. Node.js command prompt will return `Authorization successful.` once you've logged in.
 4. Type `clasp clone <scriptId>` to clone your project, where `<scriptId>` is the script ID you copied in Section 1, Step 2. Node.js command prompt will return the file path of the cloned project on your computer.
 
 ## 3. Set up version control by creating a GitHub repository
