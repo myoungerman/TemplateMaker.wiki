@@ -5,8 +5,8 @@ In this tutorial, you will:
 2. Use clasp to link the template code with your code editor.
 3. Set up version control by creating a GitHub repository.
 4. Create the user interface (UI), which in this tutorial is a sidebar.
-5. Pass input from the UI to a specific location in the master template.
-6. Append a document to the end of the master template.  
+5. Pass input from the UI to a specific location in the template.
+6. Append a document to the end of the template.  
 
 ## Prerequisites
 To create your own modular Google Doc template, make sure you have:
