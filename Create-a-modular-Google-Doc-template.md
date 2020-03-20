@@ -33,7 +33,7 @@ With the script editor that's built into Google Docs, there's no way to roll you
 3. [Publish your local repository to GitHub](https://help.github.com/en/desktop/contributing-to-projects/adding-an-existing-project-to-github-using-github-desktop), skipping Steps 1 and 2 of the help page.
 
 ## 4. Create the user interface (UI)
-1. In your code editor, paste this code into your Code.js file to add a button to the template's toolbar, where we'll access our macro:
+1. In your code editor, paste this code into Code.js to add a button to the template's toolbar, where we'll access our macro:
 ```javascript
 function onOpen() // onOpen runs as soon as you open the document.
 {
@@ -56,20 +56,13 @@ function populateData(form)
   // Paste code here.
 }
 ```
-2. Add a sidebar to the template by pasting this code into your SidebarContent.html file:
+2. Add a sidebar to the template by pasting this code between the `<body>` and `</body>` tags in SidebarContent.html:
 ```html
-<html>
-  <head>
-    <base target="_top">
-  </head>
-  <body>
   <form id="myFirstForm">
     <p>What's your favorite color?</p>
     <input type="text" name="favoriteColor" value="" />
   </form>
 <input type="button" class="action" onclick="formSubmit()" value="Submit" />
-  </body>
-</html>
 ```
 3. Save both files, and then open Node.js command prompt.
 4. Navigate to the location of your cloned project from Section 2, Step 4 using 2 commands, `cd` (change directory) and `dir` (directory). To see all of the folders and files in the current file path, type `dir`. To move into a specific folder, type `cd <folderName>`, where `<folderName>` is the directory you want to move into. To move backwards, type `cd ..`.
