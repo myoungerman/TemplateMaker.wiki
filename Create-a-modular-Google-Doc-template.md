@@ -143,7 +143,7 @@ function appendDocument(url)
   }
 }
 ```
-2. Appending another Google Doc to this Google Doc requires a URL. To do this, choose to either manually paste the URL into a text box (Option 1) or select an option from a drop-down list (Option 2).
+2. Choose either Option 1 or Option 2 below to append another Google Doc to this one.
 ### Option 1: Manually paste the URL into a text box
 1. In SidebarContent.html, paste this code between lines `<input type="text" name="favoriteColor" value="" />` and `</form>`.
 ```html
