@@ -7,6 +7,7 @@ In this tutorial, you will:
 4. Create the user interface (UI), which in this tutorial is a sidebar.
 5. Pass input from the UI to a specific location in the template.
 6. Append a document to the end of the template.  
+7. Commit your changes to the GitHub repository.
 
 ## Prerequisites
 To create your own modular Google Doc template, make sure you have:
@@ -187,5 +188,7 @@ google.script.run.appendDocument(form);
 4. Save both files and push your changes in Node.js command prompt using `clasp push`.
 5. Open the Google Doc and click **My First Macro** > **Load the sidebar** on the toolbar. The sidebar will appear.
 6. Select an option from the drop-down list and click **Submit**. The Google Doc will append the document corresponding to your selection.
+## Commit your changes to the GitHub repository
+1. [Commit the changes you've made to the project.](https://help.github.com/en/desktop/contributing-to-projects/committing-and-reviewing-changes-to-your-project)
 ## Conclusion
 Congratulations, you've successfully created your first modular Google Doc template! Want to further enhance your template? Read some of my other tutorials.
